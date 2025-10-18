@@ -1,3 +1,5 @@
+#⚡ Quick Start Guide
+
 **🌐 Language**: **English** | [Русский](Quick-Start-Guide.ru)
 
 
