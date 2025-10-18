@@ -1,0 +1,703 @@
+# ⚙️ Справочник конфигурации
+
+**Языки**: [English](Configuration) | **Русский**
+
+Полное руководство по всем параметрам конфигурации ZeroTier Sidecar.
+
+## 📋 Переменные окружения
+
+### Обязательные параметры
+
+#### `ZT_NETWORK`
+
+ID ZeroTier сети для подключения.
+
+**Формат**: 16-символьная hex строка
+**Пример**: `ZT_NETWORK=1234567890abcdef`
+**Множественные сети**: `ZT_NETWORK=network1_id,network2_id,network3_id`
+
+**Как получить**:
+1. Перейдите на [my.zerotier.com](https://my.zerotier.com/)
+2. Создайте или выберите сеть
+3. Скопируйте Network ID
+
+#### `PORT_FORWARD`
+
+Правила проброса портов.
+
+**Формат**: `EXTERNAL_PORT:TARGET:TARGET_PORT[,...]`
+
+**Backend режим** (имена контейнеров):
+```bash
+PORT_FORWARD=80:nginx:80,3000:app:3000,5432:postgres:5432
+```
+
+**Gateway режим** (ZeroTier IP):
+```bash
+PORT_FORWARD=80:10.147.20.5:80,443:10.147.20.5:443
+```
+
+**Hybrid режим** (оба варианта):
+```bash
+PORT_FORWARD=8080:nginx:80,80:10.147.20.5:80
+```
+
+### Опциональные параметры
+
+#### `GATEWAY_MODE`
+
+Включает Gateway режим (v2.x только).
+
+**Значения**: `true` или `false`
+**По умолчанию**: `false`
+**Пример**: `GATEWAY_MODE=true`
+
+**Требуется для**:
+- Публикация ZeroTier сервисов в интернет
+- Hybrid режим
+
+#### `BACKEND_FORWARD`
+
+Правила Backend режима (альтернатива PORT_FORWARD в Hybrid режиме).
+
+**Формат**: `EXTERNAL_PORT:CONTAINER:PORT[,...]`
+**Пример**:
+```bash
+BACKEND_FORWARD=8080:web:80,8081:api:3000
+```
+
+**Использовать когда**: Hybrid режим с разделением Backend/Gateway конфигурации.
+
+#### `GATEWAY_FORWARD`
+
+Правила Gateway режима (альтернатива PORT_FORWARD в Hybrid режиме).
+
+**Формат**: `EXTERNAL_PORT:ZEROTIER_IP:PORT[,...]`
+**Пример**:
+```bash
+GATEWAY_FORWARD=80:10.147.20.5:80,443:10.147.20.5:443
+```
+
+**Использовать когда**: Hybrid режим с разделением Backend/Gateway конфигурации.
+
+#### `ALLOWED_SOURCES`
+
+Ограничение доступа по IP (Gateway режим).
+
+**Формат**: Список IP/CIDR, разделённых запятыми
+**Пример**:
+```bash
+ALLOWED_SOURCES=203.0.113.0/24,198.51.100.50/32
+```
+
+**Применение**: Только для Gateway режима (трафик из интернета).
+
+## 🐳 Docker конфигурация
+
+### Обязательные настройки
+
+#### Привилегированный режим
+
+```yaml
+services:
+  zerotier-sidecar:
+    privileged: true  # ОБЯЗАТЕЛЬНО
+```
+
+**Зачем**: ZeroTier нужен доступ к сетевым устройствам и routing таблицам.
+
+#### Устройство TUN
+
+```yaml
+services:
+  zerotier-sidecar:
+    devices:
+      - /dev/net/tun:/dev/net/tun  # ОБЯЗАТЕЛЬНО
+```
+
+**Зачем**: ZeroTier создаёт виртуальный сетевой интерфейс.
+
+#### Capabilities
+
+```yaml
+services:
+  zerotier-sidecar:
+    cap_add:
+      - NET_ADMIN   # Управление сетью
+      - SYS_ADMIN   # Системное администрирование
+```
+
+**Зачем**: Необходимы для настройки маршрутизации.
+
+#### Volume для данных
+
+```yaml
+services:
+  zerotier-sidecar:
+    volumes:
+      - ./sidecar-data:/var/lib/zerotier-one  # Сохранение identity
+```
+
+**Зачем**: Сохранение ZeroTier identity и IP между перезапусками.
+
+### Gateway режим: Публикация портов
+
+```yaml
+services:
+  zerotier-sidecar:
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+```
+
+**Когда нужно**: Только для Gateway режима.
+**Backend режим**: Публикация портов НЕ требуется.
+
+### Сети Docker
+
+#### Простая конфигурация
+
+```yaml
+services:
+  zerotier-sidecar:
+    networks:
+      - app_network
+
+  web:
+    networks:
+      - app_network  # Та же сеть
+
+networks:
+  app_network:
+    name: my_app_network
+```
+
+#### Множественные сети
+
+```yaml
+services:
+  zerotier-sidecar:
+    networks:
+      - frontend_net
+      - backend_net
+      - db_net
+
+  web:
+    networks:
+      - frontend_net
+
+  api:
+    networks:
+      - backend_net
+
+  postgres:
+    networks:
+      - db_net
+```
+
+## 📝 Конфигурация по режимам
+
+### Backend режим (v1.x или v2.x)
+
+**Минимальная конфигурация**:
+
+```yaml
+version: "3.8"
+
+services:
+  zerotier-sidecar:
+    image: alexbic/zerotier-sidecar:latest  # v1.x
+    container_name: zerotier-sidecar
+    restart: unless-stopped
+    privileged: true
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./sidecar-data:/var/lib/zerotier-one
+    networks:
+      - app_network
+    environment:
+      - ZT_NETWORK=your_network_id
+      - PORT_FORWARD=80:nginx:80,3000:app:3000
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+
+networks:
+  app_network:
+    name: my_app_network
+```
+
+**.env файл**:
+```bash
+ZT_NETWORK=1234567890abcdef
+PORT_FORWARD=80:nginx:80,3000:app:3000,5432:postgres:5432
+```
+
+### Gateway режим (v2.x)
+
+**Минимальная конфигурация**:
+
+```yaml
+version: "3.8"
+
+services:
+  zerotier-sidecar:
+    image: alexbic/zerotier-sidecar:gateway  # v2.x ОБЯЗАТЕЛЬНО
+    container_name: zerotier-sidecar
+    restart: unless-stopped
+    privileged: true
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./sidecar-data:/var/lib/zerotier-one
+    ports:
+      - "80:80"      # Публикация портов
+      - "443:443"
+    environment:
+      - ZT_NETWORK=your_network_id
+      - GATEWAY_MODE=true              # ОБЯЗАТЕЛЬНО
+      - PORT_FORWARD=80:10.147.20.5:80
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+```
+
+**.env файл**:
+```bash
+ZT_NETWORK=1234567890abcdef
+GATEWAY_MODE=true
+PORT_FORWARD=80:10.147.20.5:80,443:10.147.20.5:443
+
+# Опционально: ограничение по IP
+ALLOWED_SOURCES=203.0.113.0/24
+```
+
+### Hybrid режим (v2.x)
+
+**Вариант 1: Одна переменная**:
+
+```yaml
+version: "3.8"
+
+services:
+  zerotier-sidecar:
+    image: alexbic/zerotier-sidecar:gateway
+    container_name: zerotier-sidecar
+    restart: unless-stopped
+    privileged: true
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./sidecar-data:/var/lib/zerotier-one
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - app_network
+    environment:
+      - ZT_NETWORK=your_network_id
+      - GATEWAY_MODE=true
+      - PORT_FORWARD=8080:web:80,80:10.147.20.5:80
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+```
+
+**.env файл**:
+```bash
+ZT_NETWORK=1234567890abcdef
+GATEWAY_MODE=true
+
+# Имена контейнеров → Backend
+# ZeroTier IP → Gateway
+PORT_FORWARD=8080:nginx:80,3000:app:3000,80:10.147.20.5:80,443:10.147.20.5:443
+```
+
+**Вариант 2: Раздельные переменные** (рекомендуется):
+
+**.env файл**:
+```bash
+ZT_NETWORK=1234567890abcdef
+GATEWAY_MODE=true
+
+# Backend: Имена контейнеров
+BACKEND_FORWARD=8080:nginx:80,8081:api:3000
+
+# Gateway: ZeroTier IP
+GATEWAY_FORWARD=80:10.147.20.5:80,443:10.147.20.5:443
+```
+
+## 🔐 Безопасность
+
+### Ограничение доступа по IP
+
+**Gateway режим**:
+```bash
+# Разрешить только определённые IP
+ALLOWED_SOURCES=203.0.113.0/24,198.51.100.50/32
+```
+
+### Изоляция сетей
+
+```yaml
+services:
+  zerotier-sidecar:
+    networks:
+      - public_net    # Gateway targets
+      - private_net   # Backend targets
+
+  public-web:
+    networks:
+      - public_net
+
+  private-db:
+    networks:
+      - private_net   # Недоступно из Gateway
+
+networks:
+  public_net:
+    name: public_network
+  private_net:
+    name: private_network
+    internal: true    # Полностью изолированная
+```
+
+### Минимальные привилегии
+
+Используйте capabilities вместо полного privileged режима (если возможно):
+
+```yaml
+services:
+  zerotier-sidecar:
+    # privileged: true  # Избегайте если возможно
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+      - NET_RAW
+    devices:
+      - /dev/net/tun:/dev/net/tun
+```
+
+**Примечание**: ZeroTier обычно требует `privileged: true`.
+
+### Secrets management
+
+Используйте Docker secrets для чувствительных данных:
+
+```yaml
+services:
+  zerotier-sidecar:
+    secrets:
+      - zt_network_id
+
+secrets:
+  zt_network_id:
+    file: ./secrets/network_id.txt
+```
+
+## 📊 Полная таблица параметров
+
+| Параметр | Тип | Режим | По умолчанию | Описание |
+|----------|-----|-------|--------------|----------|
+| `ZT_NETWORK` | Обязательный | Все | - | ZeroTier Network ID |
+| `PORT_FORWARD` | Обязательный* | Все | - | Правила проброса портов |
+| `GATEWAY_MODE` | Опциональный | v2.x | `false` | Включить Gateway режим |
+| `BACKEND_FORWARD` | Опциональный | v2.x Hybrid | - | Backend правила (Hybrid) |
+| `GATEWAY_FORWARD` | Опциональный | v2.x Hybrid | - | Gateway правила (Hybrid) |
+| `ALLOWED_SOURCES` | Опциональный | Gateway | - | IP фильтрация |
+
+*Или используйте `BACKEND_FORWARD` + `GATEWAY_FORWARD` в Hybrid режиме
+
+### Docker параметры
+
+| Параметр | Обязательный | Описание |
+|----------|--------------|----------|
+| `privileged: true` | ✅ Да | Доступ к сетевым устройствам |
+| `devices: /dev/net/tun` | ✅ Да | TUN устройство для VPN |
+| `cap_add: NET_ADMIN` | ✅ Да | Управление сетью |
+| `cap_add: SYS_ADMIN` | ✅ Да | Системное администрирование |
+| `volumes` | ⚠️ Рекомендуется | Сохранение identity |
+| `networks` | ⚠️ Рекомендуется | Связь с контейнерами |
+| `ports` | ❌ Gateway только | Публикация портов |
+| `restart` | ⚠️ Рекомендуется | Автоматический перезапуск |
+
+## 💡 Примеры конфигураций
+
+### 1. Простой веб-сервер
+
+```yaml
+services:
+  zerotier-sidecar:
+    image: alexbic/zerotier-sidecar:latest
+    privileged: true
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./sidecar-data:/var/lib/zerotier-one
+    networks:
+      - web_net
+    environment:
+      - ZT_NETWORK=${ZT_NETWORK}
+      - PORT_FORWARD=80:nginx:80,443:nginx:443
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+
+  nginx:
+    image: nginx:alpine
+    networks:
+      - web_net
+
+networks:
+  web_net:
+```
+
+**.env**:
+```bash
+ZT_NETWORK=1234567890abcdef
+```
+
+### 2. Веб-стек (Web + API + DB)
+
+```yaml
+services:
+  zerotier-sidecar:
+    image: alexbic/zerotier-sidecar:gateway
+    privileged: true
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./sidecar-data:/var/lib/zerotier-one
+    networks:
+      - frontend
+      - backend
+    env_file:
+      - .env
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+
+  nginx:
+    image: nginx:alpine
+    networks:
+      - frontend
+
+  api:
+    image: node:18
+    networks:
+      - frontend
+      - backend
+
+  postgres:
+    image: postgres:15
+    networks:
+      - backend  # Изолирована от frontend
+
+networks:
+  frontend:
+  backend:
+    internal: true  # Нет доступа извне
+```
+
+**.env**:
+```bash
+ZT_NETWORK=1234567890abcdef
+PORT_FORWARD=80:nginx:80,3000:api:3000,5432:postgres:5432
+```
+
+### 3. Публичный Gateway
+
+```yaml
+services:
+  zerotier-sidecar:
+    image: alexbic/zerotier-sidecar:gateway
+    privileged: true
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./sidecar-data:/var/lib/zerotier-one
+    ports:
+      - "80:80"
+      - "443:443"
+    env_file:
+      - .env
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+```
+
+**.env**:
+```bash
+ZT_NETWORK=1234567890abcdef
+GATEWAY_MODE=true
+PORT_FORWARD=80:10.147.20.10:80,443:10.147.20.10:443
+
+# Разрешить только корпоративную сеть
+ALLOWED_SOURCES=203.0.113.0/24
+```
+
+### 4. Множественные ZeroTier сети
+
+```yaml
+services:
+  zerotier-sidecar:
+    image: alexbic/zerotier-sidecar:gateway
+    privileged: true
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./sidecar-data:/var/lib/zerotier-one
+    networks:
+      - app_network
+    env_file:
+      - .env
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+```
+
+**.env**:
+```bash
+# Три разные сети
+ZT_NETWORK=1111111111111111,2222222222222222,3333333333333333
+
+# Проброс на сервисы в разных сетях
+PORT_FORWARD=80:web:80,8080:10.147.20.5:80,9000:172.28.30.10:8080
+```
+
+### 5. Полная Hybrid конфигурация
+
+```yaml
+services:
+  zerotier-sidecar:
+    image: alexbic/zerotier-sidecar:gateway
+    container_name: zerotier-sidecar
+    restart: unless-stopped
+    privileged: true
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./sidecar-data:/var/lib/zerotier-one
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - dev_net
+      - prod_net
+    env_file:
+      - .env
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+
+  # Dev сервисы (Backend доступ)
+  dev-api:
+    image: myapi:dev
+    networks:
+      - dev_net
+
+  dev-db:
+    image: postgres:15
+    networks:
+      - dev_net
+
+networks:
+  dev_net:
+    name: development_network
+  prod_net:
+    name: production_network
+```
+
+**.env**:
+```bash
+ZT_NETWORK=1234567890abcdef
+GATEWAY_MODE=true
+
+# Backend: Dev инструменты (только ZeroTier доступ)
+BACKEND_FORWARD=3000:dev-api:3000,5432:dev-db:5432
+
+# Gateway: Production сайт (публичный доступ)
+GATEWAY_FORWARD=80:10.147.20.50:80,443:10.147.20.50:443
+
+# Ограничение публичного доступа
+ALLOWED_SOURCES=0.0.0.0/0  # Весь интернет (или укажите конкретные IP)
+```
+
+## 🎯 Рекомендации по конфигурации
+
+### 1. Используйте .env файл
+
+```yaml
+services:
+  zerotier-sidecar:
+    env_file:
+      - .env  # Вместо прямого environment
+```
+
+**Преимущества**:
+- Легче управлять
+- Безопаснее (можно добавить в .gitignore)
+- Проще менять между окружениями
+
+### 2. Именование сетей
+
+```yaml
+networks:
+  app_network:
+    name: my_app_network  # Явное имя
+```
+
+**Зачем**: Избежать автогенерированных имён типа `projectname_app_network`.
+
+### 3. Health checks
+
+```yaml
+services:
+  zerotier-sidecar:
+    healthcheck:
+      test: ["CMD", "zerotier-cli", "status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+```
+
+### 4. Логирование
+
+```yaml
+services:
+  zerotier-sidecar:
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+```
+
+### 5. Resource limits
+
+```yaml
+services:
+  zerotier-sidecar:
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          memory: 128M
+```
+
+## 📚 См. также
+
+- **[Quick Start Guide](Quick-Start-Guide.ru)** - Быстрая настройка
+- **[Backend Mode](Backend-Mode.ru)** - Примеры Backend режима
+- **[Gateway Mode](Gateway-Mode.ru)** - Примеры Gateway режима
+- **[Hybrid Mode](Hybrid-Mode.ru)** - Примеры Hybrid режима
+- **[Troubleshooting](Troubleshooting.ru)** - Решение проблем
+
+---
+
+**Нужна помощь?** См. [FAQ](FAQ.ru) или откройте [issue](https://github.com/alexbic/zerotier-sidecar/issues).
