@@ -10,13 +10,13 @@
 
 ## 🔗 Useful Links / Полезные ссылки
 
-- 📦 [Docker Hub](https://hub.docker.com/r/alexbic/zerotier-sidecar)
-- 📦 [GitHub Container Registry](https://github.com/alexbic/zerotier-sidecar/pkgs/container/zerotier-sidecar)
-- 💻 [GitHub Repository](https://github.com/alexbic/zerotier-sidecar)
-- 🐛 [Report Issues](https://github.com/alexbic/zerotier-sidecar/issues)
-- 💬 [Discussions](https://github.com/alexbic/zerotier-sidecar/discussions)
-- 🌐 [ZeroTier Central](https://my.zerotier.com/)
+- 📦 <a href="https://hub.docker.com/r/alexbic/zerotier-sidecar" target="_blank">Docker Hub</a>
+- 📦 <a href="https://github.com/alexbic/zerotier-sidecar/pkgs/container/zerotier-sidecar" target="_blank">GitHub Container Registry</a>
+- 💻 <a href="https://github.com/alexbic/zerotier-sidecar" target="_blank">GitHub Repository</a>
+- 🐛 <a href="https://github.com/alexbic/zerotier-sidecar/issues" target="_blank">Report Issues</a>
+- 💬 <a href="https://github.com/alexbic/zerotier-sidecar/discussions" target="_blank">Discussions</a>
+- 🌐 <a href="https://my.zerotier.com/" target="_blank">ZeroTier Central</a>
 
 ---
 
-📄 **License**: [MIT License](https://github.com/alexbic/zerotier-sidecar/blob/main/LICENSE) | Made with ❤️ by [Alexander Bikmukhametov](https://github.com/alexbic)
+📄 **License**: <a href="https://github.com/alexbic/zerotier-sidecar/blob/main/LICENSE" target="_blank">MIT License</a> | Made with ❤️ by <a href="https://github.com/alexbic" target="_blank">Alexander Bikmukhametov</a>

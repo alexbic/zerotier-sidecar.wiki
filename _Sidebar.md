@@ -26,13 +26,13 @@
 
 ### 📦 Download
 
-- [Docker Hub](https://hub.docker.com/r/alexbic/zerotier-sidecar)
-- [GitHub Registry](https://github.com/alexbic/zerotier-sidecar/pkgs/container/zerotier-sidecar)
+- <a href="https://hub.docker.com/r/alexbic/zerotier-sidecar" target="_blank">Docker Hub</a>
+- <a href="https://github.com/alexbic/zerotier-sidecar/pkgs/container/zerotier-sidecar" target="_blank">GitHub Registry</a>
 
 ---
 
 ### 🔗 Links
 
-- [GitHub Repo](https://github.com/alexbic/zerotier-sidecar)
-- [Report Bug](https://github.com/alexbic/zerotier-sidecar/issues)
-- [Discussions](https://github.com/alexbic/zerotier-sidecar/discussions)
+- <a href="https://github.com/alexbic/zerotier-sidecar" target="_blank">GitHub Repo</a>
+- <a href="https://github.com/alexbic/zerotier-sidecar/issues" target="_blank">Report Bug</a>
+- <a href="https://github.com/alexbic/zerotier-sidecar/discussions" target="_blank">Discussions</a>
