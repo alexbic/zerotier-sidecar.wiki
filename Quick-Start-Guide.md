@@ -1,8 +1,7 @@
+# ⚡ Quick Start Guide
+
 **🌐 Language**: **English** | [Русский](Quick-Start-Guide.ru)
 
----
-
-# ⚡ Quick Start Guide
 
 Get ZeroTier Sidecar up and running in 5 minutes!
 

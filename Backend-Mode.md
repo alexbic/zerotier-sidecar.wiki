@@ -1,8 +1,7 @@
+# 🔙 Backend Mode (v1.x)
+
 **🌐 Language**: **English** | [Русский](Backend-Mode.ru)
 
----
-
-# 🔙 Backend Mode (v1.x)
 
 Backend Mode allows you to access Docker containers from anywhere via ZeroTier network. This is the original mode available in v1.x (`:latest` tag).
 

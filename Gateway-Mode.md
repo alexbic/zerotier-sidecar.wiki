@@ -1,8 +1,7 @@
+# 🌉 Gateway Mode (v2.x)
+
 **🌐 Language**: **English** | [Русский](Gateway-Mode.ru)
 
----
-
-# 🌉 Gateway Mode (v2.x)
 
 Gateway Mode allows you to expose ZeroTier services to the internet. Traffic from internet clients is forwarded to services on your ZeroTier network. Available in v2.x (`:gateway` tag).
 

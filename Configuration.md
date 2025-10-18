@@ -1,8 +1,7 @@
+# ⚙️ Configuration Reference
+
 **🌐 Language**: **English** | [Русский](Configuration.ru)
 
----
-
-# ⚙️ Configuration Reference
 
 Complete guide to all configuration options for ZeroTier Sidecar.
 

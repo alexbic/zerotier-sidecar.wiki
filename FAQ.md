@@ -1,8 +1,7 @@
+# ❓ Frequently Asked Questions (FAQ)
+
 **🌐 Language**: **English** | [Русский](FAQ.ru)
 
----
-
-# ❓ Frequently Asked Questions (FAQ)
 
 Common questions and answers about ZeroTier Sidecar.
 
