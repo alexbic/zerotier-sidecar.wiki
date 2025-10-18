@@ -1,6 +1,6 @@
 # 🔧 Руководство по устранению проблем
 
-**Языки**: [English](Troubleshooting) | **Русский**
+**🌐 Язык**: [English](Troubleshooting) | **Русский**
 
 Решения частых проблем с ZeroTier Sidecar.
 

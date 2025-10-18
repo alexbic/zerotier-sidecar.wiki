@@ -1,3 +1,7 @@
+**🌐 Language**: **English** | [Русский](Hybrid-Mode.ru)
+
+---
+
 # 🔄 Hybrid Mode (v2.x)
 
 Hybrid Mode combines both Backend and Gateway modes in a single deployment. Handle bidirectional traffic: access Docker containers from ZeroTier AND expose ZeroTier services to the internet. Available in v2.x (`:gateway` tag).

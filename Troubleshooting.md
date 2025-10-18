@@ -1,3 +1,7 @@
+**🌐 Language**: **English** | [Русский](Troubleshooting.ru)
+
+---
+
 # 🔧 Troubleshooting Guide
 
 Common issues and their solutions for ZeroTier Sidecar.

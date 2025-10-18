@@ -1,26 +1,20 @@
 ## 📚 Navigation
 
 ### 🏠 Main
-- [🏠 Home](Home) / [Главная](Home.ru)
+- [🏠 Home](Home)
 
 ### 🚀 Getting Started
-- [⚡ Quick Start](Quick-Start-Guide) / [Быстрый старт](Quick-Start-Guide.ru)
-- [⚙️ Configuration](Configuration) / [Конфигурация](Configuration.ru)
+- [⚡ Quick Start](Quick-Start-Guide)
+- [⚙️ Configuration](Configuration)
 
 ### 📖 Modes
-- [🔙 Backend Mode](Backend-Mode) / [Backend режим](Backend-Mode.ru)
-- [🌉 Gateway Mode](Gateway-Mode) / [Gateway режим](Gateway-Mode.ru)
-- [🔄 Hybrid Mode](Hybrid-Mode) / [Hybrid режим](Hybrid-Mode.ru)
+- [🔙 Backend Mode](Backend-Mode)
+- [🌉 Gateway Mode](Gateway-Mode)
+- [🔄 Hybrid Mode](Hybrid-Mode)
 
 ### 🔧 Help
-- [🛠️ Troubleshooting](Troubleshooting) / [Устранение проблем](Troubleshooting.ru)
-- [❓ FAQ](FAQ) / [Вопросы](FAQ.ru)
-
----
-
-### 🌐 Language
-
-**[EN](Home)** | **[RU](Home.ru)**
+- [🛠️ Troubleshooting](Troubleshooting)
+- [❓ FAQ](FAQ)
 
 ---
 

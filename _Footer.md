@@ -1,14 +1,6 @@
 ---
 
-## 🌐 Language / Язык
-
-**English**: [Home](Home) | [Quick Start](Quick-Start-Guide) | [Configuration](Configuration) | [Backend Mode](Backend-Mode) | [Gateway Mode](Gateway-Mode) | [Hybrid Mode](Hybrid-Mode) | [Troubleshooting](Troubleshooting) | [FAQ](FAQ)
-
-**Русский**: [Главная](Home.ru) | [Быстрый старт](Quick-Start-Guide.ru) | [Конфигурация](Configuration.ru) | [Backend режим](Backend-Mode.ru) | [Gateway режим](Gateway-Mode.ru) | [Hybrid режим](Hybrid-Mode.ru) | [Troubleshooting](Troubleshooting.ru) | [FAQ](FAQ.ru)
-
----
-
-## 🔗 Useful Links / Полезные ссылки
+## 🔗 Useful Links
 
 - 📦 <a href="https://hub.docker.com/r/alexbic/zerotier-sidecar" target="_blank">Docker Hub</a>
 - 📦 <a href="https://github.com/alexbic/zerotier-sidecar/pkgs/container/zerotier-sidecar" target="_blank">GitHub Container Registry</a>
