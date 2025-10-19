@@ -449,13 +449,14 @@ docker logs zerotier-sidecar
 **Решение: Разделяйте порты**
 
 ```bash
+# Примечание: BACKEND_FORWARD/GATEWAY_FORWARD - планируемый функционал
+# Текущая версия (v2.0.x): используйте PORT_FORWARD
+
 # ❌ Плохо: Конфликт портов
-BACKEND_FORWARD=80:web:80
-GATEWAY_FORWARD=80:10.147.20.5:80
+PORT_FORWARD=80:web:80,80:10.147.20.5:80
 
 # ✅ Хорошо: Разные порты
-BACKEND_FORWARD=8080:web:80
-GATEWAY_FORWARD=80:10.147.20.5:80
+PORT_FORWARD=8080:web:80,80:10.147.20.5:80
 ```
 
 ## 🛠️ Продвинутая диагностика

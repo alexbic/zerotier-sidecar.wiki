@@ -81,7 +81,9 @@ PORT_FORWARD=80:nginx:80,3000:app:3000
 
 **Gateway mode**: No, use ZeroTier IPs only:
 ```bash
-GATEWAY_FORWARD=80:10.147.20.5:80
+# Note: GATEWAY_FORWARD is planned for future releases
+# Current version (v2.0.x): use PORT_FORWARD for all modes
+PORT_FORWARD=80:10.147.20.5:80
 ```
 
 ### How does container name resolution work?

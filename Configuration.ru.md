@@ -56,7 +56,10 @@ PORT_FORWARD=8080:nginx:80,80:10.147.20.5:80
 - Публикация ZeroTier сервисов в интернет
 - Hybrid режим
 
-#### `BACKEND_FORWARD`
+#### `BACKEND_FORWARD` 🚧
+
+> **⚠️ ПЛАНИРУЕМЫЙ ФУНКЦИОНАЛ**: Эта переменная будет добавлена в будущих версиях.
+> **Сейчас используйте**: `PORT_FORWARD` для всех режимов (Backend, Gateway, Hybrid).
 
 Правила Backend режима (альтернатива PORT_FORWARD в Hybrid режиме).
 
@@ -68,7 +71,10 @@ BACKEND_FORWARD=8080:web:80,8081:api:3000
 
 **Использовать когда**: Hybrid режим с разделением Backend/Gateway конфигурации.
 
-#### `GATEWAY_FORWARD`
+#### `GATEWAY_FORWARD` 🚧
+
+> **⚠️ ПЛАНИРУЕМЫЙ ФУНКЦИОНАЛ**: Эта переменная будет добавлена в будущих версиях.
+> **Сейчас используйте**: `PORT_FORWARD` для всех режимов (Backend, Gateway, Hybrid).
 
 Правила Gateway режима (альтернатива PORT_FORWARD в Hybrid режиме).
 
@@ -322,11 +328,9 @@ PORT_FORWARD=8080:nginx:80,3000:app:3000,80:10.147.20.5:80,443:10.147.20.5:443
 ZT_NETWORK=1234567890abcdef
 GATEWAY_MODE=true
 
-# Backend: Имена контейнеров
-BACKEND_FORWARD=8080:nginx:80,8081:api:3000
-
-# Gateway: ZeroTier IP
-GATEWAY_FORWARD=80:10.147.20.5:80,443:10.147.20.5:443
+# Примечание: В v2.0.x используйте PORT_FORWARD для всех правил
+# Backend (имена контейнеров) + Gateway (ZeroTier IP) в одной переменной
+PORT_FORWARD=8080:nginx:80,8081:api:3000,80:10.147.20.5:80,443:10.147.20.5:443
 ```
 
 ## 🔐 Безопасность
@@ -402,13 +406,13 @@ secrets:
 | Параметр | Тип | Режим | По умолчанию | Описание |
 |----------|-----|-------|--------------|----------|
 | `ZT_NETWORK` | Обязательный | Все | - | ZeroTier Network ID |
-| `PORT_FORWARD` | Обязательный* | Все | - | Правила проброса портов |
+| `PORT_FORWARD` | Обязательный | Все | - | Правила проброса портов |
 | `GATEWAY_MODE` | Опциональный | v2.x | `false` | Включить Gateway режим |
-| `BACKEND_FORWARD` | Опциональный | v2.x Hybrid | - | Backend правила (Hybrid) |
-| `GATEWAY_FORWARD` | Опциональный | v2.x Hybrid | - | Gateway правила (Hybrid) |
+| `BACKEND_FORWARD` 🚧 | Планируется | v2.x Hybrid | - | Backend правила (планируется) |
+| `GATEWAY_FORWARD` 🚧 | Планируется | v2.x Hybrid | - | Gateway правила (планируется) |
 | `ALLOWED_SOURCES` | Опциональный | Gateway | - | IP фильтрация |
 
-*Или используйте `BACKEND_FORWARD` + `GATEWAY_FORWARD` в Hybrid режиме
+**Примечание**: В текущей версии (v2.0.x) используйте `PORT_FORWARD` для всех режимов. `BACKEND_FORWARD` и `GATEWAY_FORWARD` - планируемый функционал.
 
 ### Docker параметры
 
@@ -615,11 +619,10 @@ networks:
 ZT_NETWORK=1234567890abcdef
 GATEWAY_MODE=true
 
+# Примечание: В v2.0.x используйте PORT_FORWARD для всех правил
 # Backend: Dev инструменты (только ZeroTier доступ)
-BACKEND_FORWARD=3000:dev-api:3000,5432:dev-db:5432
-
 # Gateway: Production сайт (публичный доступ)
-GATEWAY_FORWARD=80:10.147.20.50:80,443:10.147.20.50:443
+PORT_FORWARD=3000:dev-api:3000,5432:dev-db:5432,80:10.147.20.50:80,443:10.147.20.50:443
 
 # Ограничение публичного доступа
 ALLOWED_SOURCES=0.0.0.0/0  # Весь интернет (или укажите конкретные IP)

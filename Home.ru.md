@@ -176,9 +176,10 @@ PORT_FORWARD=80:10.147.20.10:80,443:10.147.20.10:443
 ### Dev + Production
 ```bash
 # Приватные dev инструменты + публичный сайт
+# Примечание: BACKEND_FORWARD/GATEWAY_FORWARD - планируемый функционал
+# Текущая версия (v2.0.x): используйте PORT_FORWARD для всех правил
 GATEWAY_MODE=true
-BACKEND_FORWARD=3000:frontend-dev:3000,8000:api-dev:8000
-GATEWAY_FORWARD=80:10.147.20.50:80,443:10.147.20.50:443
+PORT_FORWARD=3000:frontend-dev:3000,8000:api-dev:8000,80:10.147.20.50:80,443:10.147.20.50:443
 ```
 
 ## 🆚 Сравнение версий

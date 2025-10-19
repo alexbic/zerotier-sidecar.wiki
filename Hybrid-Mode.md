@@ -2,6 +2,13 @@
 
 **🌐 Language**: **English** | [Русский](Hybrid-Mode.ru)
 
+> **⚠️ IMPORTANT - Current Configuration**:
+>
+> In current version (v2.0.x), use **`PORT_FORWARD`** variable for all port forwarding rules in Hybrid mode.
+>
+> Variables `BACKEND_FORWARD` and `GATEWAY_FORWARD` mentioned in examples below are **planned features** for future releases. They will allow separate configuration for Backend and Gateway rules.
+>
+> **For now**: Combine all rules in `PORT_FORWARD=8080:web:80,80:10.147.20.5:80` - sidecar automatically detects direction by IP address.
 
 Hybrid Mode combines both Backend and Gateway modes in a single deployment. Handle bidirectional traffic: access Docker containers from ZeroTier AND expose ZeroTier services to the internet. Available in v2.x (`:gateway` tag).
 
