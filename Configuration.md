@@ -90,23 +90,76 @@ ALLOWED_SOURCES=192.168.1.0/24
 
 ## 🔍 Advanced Variables
 
-### FORCE_ZEROTIER_ROUTES
-**Required:** No
-**Default:** (empty)
-**Type:** Comma-separated string
-**Version:** v2.x only
+### FORCE_ZEROTIER_ROUTES 🔥
 
-Force specific destinations to always use ZeroTier routing.
+Route traffic to networks behind ZeroTier routers.
+
+**Format**: `NETWORK:GATEWAY` (one or more pairs, comma-separated)
 
 ```bash
-# Force specific IPs to use ZeroTier
-FORCE_ZEROTIER_ROUTES=10.147.20.5,10.147.20.6
+# Single network via ZeroTier gateway
+FORCE_ZEROTIER_ROUTES=192.168.1.0/24:10.147.20.50
 
-# Force subnet to use ZeroTier
-FORCE_ZEROTIER_ROUTES=10.147.0.0/16
+# Multiple networks via different gateways
+FORCE_ZEROTIER_ROUTES=192.168.1.0/24:10.147.20.50,10.0.0.0/16:10.147.20.100
 ```
 
-**Use case:** When automatic detection fails to identify ZeroTier addresses.
+**How it works**:
+1. You have a ZeroTier device (e.g., router with IP `10.147.20.50`)
+2. This device has access to a local network (e.g., `192.168.1.0/24`)
+3. IP forwarding is enabled on this device
+4. You specify the route: traffic to `192.168.1.0/24` goes via `10.147.20.50`
+5. Now you can use addresses from `192.168.1.0/24` in `PORT_FORWARD`
+
+**When to use**:
+- ✅ Access office/home networks behind ZeroTier routers
+- ✅ Multiple remote locations with different gateways
+- ✅ Complex network topologies with ZeroTier
+- ✅ Access devices not directly connected to ZeroTier
+
+**Example scenarios**:
+
+**Scenario 1**: Access corporate network behind ZeroTier router
+```bash
+# Office has router with ZeroTier (10.147.20.50) and local network 192.168.1.0/24
+# Need to forward ports to servers in office's local network
+ZT_NETWORK=your_network_id
+FORCE_ZEROTIER_ROUTES=192.168.1.0/24:10.147.20.50
+PORT_FORWARD=8080:192.168.1.10:80,8081:192.168.1.20:80,8082:192.168.1.30:3000
+```
+
+**Scenario 2**: Multiple offices with different ZeroTier routers
+```bash
+# Office 1: router 10.147.20.10, network 192.168.10.0/24
+# Office 2: router 10.147.20.20, network 192.168.20.0/24
+ZT_NETWORK=your_network_id
+FORCE_ZEROTIER_ROUTES=192.168.10.0/24:10.147.20.10,192.168.20.0/24:10.147.20.20
+PORT_FORWARD=8001:192.168.10.5:80,8002:192.168.20.5:80
+```
+
+**Scenario 3**: Home network behind ZeroTier on Raspberry Pi
+```bash
+# Raspberry Pi with ZeroTier (10.147.20.100) routes home network 10.0.0.0/16
+# Access NAS, IoT devices, cameras
+ZT_NETWORK=your_network_id
+FORCE_ZEROTIER_ROUTES=10.0.0.0/16:10.147.20.100
+PORT_FORWARD=8883:10.0.0.50:873,8080:10.0.0.51:80,9000:10.0.0.52:9000
+```
+
+**ZeroTier router requirements**:
+- Device connected to ZeroTier network (has ZeroTier IP)
+- Device has access to local network
+- IP forwarding enabled: `sysctl -w net.ipv4.ip_forward=1`
+- Firewall allows forwarding between interfaces
+
+**Enabling IP forwarding on router** (Linux):
+```bash
+# Temporarily enable
+sudo sysctl -w net.ipv4.ip_forward=1
+
+# Permanently (in /etc/sysctl.conf)
+net.ipv4.ip_forward=1
+```
 
 ## 📦 Docker Configuration
 
