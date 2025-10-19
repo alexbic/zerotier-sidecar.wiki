@@ -7,10 +7,8 @@
 - [🚀 Quick Start](Quick-Start-Guide)
 - [⚙️ Configuration](Configuration)
 
-### 📖 Modes
-- [🔙 Backend Mode](Backend-Mode)
-- [🌉 Gateway Mode](Gateway-Mode)
-- [🔄 Hybrid Mode](Hybrid-Mode)
+### 📖 Documentation
+- [🔄 Operation Modes](Modes)
 
 ### 🔧 Help
 - [🔧 Troubleshooting](Troubleshooting)
