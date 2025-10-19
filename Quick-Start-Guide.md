@@ -169,6 +169,34 @@ ZT_NETWORK=your_network_id
 PORT_FORWARD=8080:172.18.0.5:80,3306:172.18.0.6:3306
 ```
 
+### Gateway Mode Setup
+
+**⚠️ Important:** Gateway mode requires port publishing!
+
+```yaml
+# docker-compose.yml
+services:
+  zerotier-sidecar:
+    image: alexbic/zerotier-sidecar:gateway  # v2.x required
+    ports:
+      - "80:80"    # ⚠️ REQUIRED for Gateway mode
+      - "443:443"  # ⚠️ REQUIRED for Gateway mode
+    environment:
+      - GATEWAY_MODE=true
+    # ... rest of config
+```
+
+```bash
+# .env
+ZT_NETWORK=your_network_id
+GATEWAY_MODE=true
+PORT_FORWARD=80:10.147.20.5:80,443:10.147.20.5:443
+```
+
+**Behind reverse proxy (nginx/traefik)?** Use `expose:` instead of `ports:`
+
+See [Gateway Mode](Gateway-Mode) guide for details.
+
 ## ⚠️ Troubleshooting
 
 ### Container Not Authorized
