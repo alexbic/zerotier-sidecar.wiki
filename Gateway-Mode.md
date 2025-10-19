@@ -96,18 +96,46 @@ PORT_FORWARD=80:10.147.20.10:8080,443:10.147.20.10:8443
 | **Target** | Container names/IPs | ZeroTier IPs only |
 | **Ports** | No expose needed | Must expose ports |
 
-**⚠️ IMPORTANT**: In Gateway mode, the **first port** in `PORT_FORWARD` (the public port) **MUST be published** in the `ports:` section of docker-compose.yml.
+**⚠️ IMPORTANT - Port Exposure in Gateway Mode**:
 
-**Example**:
+The **first port** in `PORT_FORWARD` (the public port) must be accessible to clients. There are two scenarios:
+
+**Scenario 1: Direct Internet Access** (sidecar exposed to internet)
 ```yaml
-environment:
-  - PORT_FORWARD=80:10.147.20.5:8080,443:10.147.20.5:8443
-ports:
-  - "80:80"    # ✅ REQUIRED - matches PORT_FORWARD first port
-  - "443:443"  # ✅ REQUIRED - matches PORT_FORWARD first port
+services:
+  zerotier-sidecar:
+    environment:
+      - PORT_FORWARD=80:10.147.20.5:8080,443:10.147.20.5:8443
+    ports:
+      - "80:80"    # ✅ REQUIRED - published to host
+      - "443:443"  # ✅ REQUIRED - published to host
 ```
 
-If you don't publish the port, internet clients won't be able to connect!
+**Scenario 2: Behind Reverse Proxy** (nginx/traefik in front)
+```yaml
+services:
+  zerotier-sidecar:
+    environment:
+      - PORT_FORWARD=80:10.147.20.5:8080
+    expose:
+      - "80"  # ✅ Only expose to Docker network, NOT to host
+    networks:
+      - proxy_network  # ✅ MUST be in same network as proxy
+
+  nginx-proxy:
+    image: nginx
+    ports:
+      - "80:80"  # Proxy publishes to internet
+    networks:
+      - proxy_network  # ✅ MUST be in same network as sidecar
+
+networks:
+  proxy_network:
+```
+
+- **`ports:`** - Publishes to host (0.0.0.0:80 → container:80)
+- **`expose:`** - Only makes port available to other containers in same network
+- When using reverse proxy, sidecar and proxy **MUST be in the same Docker network**
 
 ### 3. Start Service
 
