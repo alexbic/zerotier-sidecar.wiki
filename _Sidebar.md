@@ -4,7 +4,7 @@
 - [🏠 Home](Home)
 
 ### 🚀 Getting Started
-- [⚡ Quick Start](Quick-Start-Guide)
+- [🚀 Quick Start](Quick-Start-Guide)
 - [⚙️ Configuration](Configuration)
 
 ### 📖 Modes
@@ -13,7 +13,7 @@
 - [🔄 Hybrid Mode](Hybrid-Mode)
 
 ### 🔧 Help
-- [🛠️ Troubleshooting](Troubleshooting)
+- [🔧 Troubleshooting](Troubleshooting)
 - [❓ FAQ](FAQ)
 
 ---

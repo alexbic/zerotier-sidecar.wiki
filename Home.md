@@ -1,4 +1,4 @@
-# 🌐 ZeroTier Sidecar - Documentation
+# 🏠 ZeroTier Sidecar
 
 **🌐 Language**: **English** | [Русский](Home.ru)
 
