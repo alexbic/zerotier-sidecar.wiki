@@ -96,6 +96,19 @@ PORT_FORWARD=80:10.147.20.10:8080,443:10.147.20.10:8443
 | **Target** | Container names/IPs | ZeroTier IPs only |
 | **Ports** | No expose needed | Must expose ports |
 
+**⚠️ IMPORTANT**: In Gateway mode, the **first port** in `PORT_FORWARD` (the public port) **MUST be published** in the `ports:` section of docker-compose.yml.
+
+**Example**:
+```yaml
+environment:
+  - PORT_FORWARD=80:10.147.20.5:8080,443:10.147.20.5:8443
+ports:
+  - "80:80"    # ✅ REQUIRED - matches PORT_FORWARD first port
+  - "443:443"  # ✅ REQUIRED - matches PORT_FORWARD first port
+```
+
+If you don't publish the port, internet clients won't be able to connect!
+
 ### 3. Start Service
 
 ```bash

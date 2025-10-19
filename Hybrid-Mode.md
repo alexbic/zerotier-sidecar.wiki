@@ -137,6 +137,21 @@ GATEWAY_MODE=true
 PORT_FORWARD=8080:web:80,80:10.147.20.5:80
 ```
 
+**⚠️ IMPORTANT - Port Exposure**:
+- **Backend mode ports** (8080 in example): Do NOT need to be published
+- **Gateway mode ports** (80, 443 in example): **MUST be published** in `ports:` section
+
+**Example**:
+```yaml
+ports:
+  - "80:80"    # ✅ Gateway mode - must publish
+  - "443:443"  # ✅ Gateway mode - must publish
+  # 8080 is NOT published - Backend mode doesn't need it
+environment:
+  - BACKEND_FORWARD=8080:web:80      # 8080 not in ports: (OK)
+  - GATEWAY_FORWARD=80:10.147.20.5:80  # 80 in ports: (REQUIRED)
+```
+
 ### 3. Start Services
 
 ```bash
