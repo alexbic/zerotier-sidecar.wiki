@@ -439,6 +439,177 @@ networks:
     internal: true    # Полностью изолированная
 ```
 
+### ⭐ Максимальная безопасность (Best Practice)
+
+**Рекомендуемая архитектура** для production:
+
+```
+Internet → Reverse Proxy → zerotier-sidecar → ZeroTier Network → Remote Services
+        (единственная      (не публикует         (encrypted)      (изолированы)
+         точка входа)       порты наружу)
+```
+
+**Ключевые принципы**:
+1. ✅ **Reverse proxy** (nginx/traefik) - единственная точка входа из интернета
+2. ✅ **zerotier-sidecar** - НЕ публикует порты, только `expose:` для proxy
+3. ✅ **Sidecar на двух сетях** (если есть локальные сервисы):
+   - `proxy_network` - для взаимодействия с proxy
+   - `services_network` - для взаимодействия с локальными Docker сервисами (опционально)
+4. ✅ **Сервисы** могут быть:
+   - В **ZeroTier сети** (удалённые сервисы с ZeroTier клиентом)
+   - За **ZeroTier шлюзом** (через `FORCE_ZEROTIER_ROUTES`)
+   - В **services_network** (локальные Docker контейнеры на том же сервере)
+5. ✅ **PORT_FORWARD** - указывает на ZeroTier адреса ИЛИ имена Docker контейнеров
+
+**docker-compose.yml**:
+```yaml
+services:
+  # Reverse Proxy - единственный публичный сервис
+  nginx-proxy:
+    image: nginx:alpine
+    ports:
+      - "80:80"      # Единственный публичный порт
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - proxy_network
+    depends_on:
+      - zerotier-sidecar
+
+  # ZeroTier Sidecar - БЕЗ публичных портов
+  zerotier-sidecar:
+    image: alexbic/zerotier-sidecar:gateway
+    container_name: zerotier-sidecar
+    restart: unless-stopped
+    privileged: true
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./sidecar-data:/var/lib/zerotier-one
+    networks:
+      - proxy_network     # Для взаимодействия с nginx
+      - services_network  # Для локальных Docker сервисов (если есть)
+    expose:
+      - "8080"  # Доступно только в proxy_network
+      - "8443"
+      - "8001"  # Для локальных сервисов в services_network
+    env_file:
+      - .env
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+
+  # Пример локального сервиса (опционально)
+  # local-app:
+  #   image: nginx:alpine
+  #   networks:
+  #     - services_network  # НЕТ в proxy_network - изолирован от интернета
+  #   # Порты НЕ публикуются - доступ только через sidecar
+
+networks:
+  proxy_network:
+    name: proxy_network
+    driver: bridge
+  services_network:
+    name: services_network
+    driver: bridge
+    internal: false  # Или true для полной изоляции
+```
+
+**.env**:
+```bash
+ZT_NETWORK=your_zerotier_network_id
+GATEWAY_MODE=true
+
+# Проброс портов к удалённым ZeroTier сервисам
+# 8080/8443 - локальные порты sidecar для proxy (nginx обращается сюда)
+# 10.147.20.10 - удалённый ZeroTier сервис
+PORT_FORWARD=8080:10.147.20.10:80,8443:10.147.20.10:443
+
+# Опционально: локальные Docker сервисы (в services_network)
+# 8001 - локальный порт sidecar
+# local-app - имя контейнера в services_network
+# PORT_FORWARD=8080:10.147.20.10:80,8443:10.147.20.10:443,8001:local-app:80
+
+# Опционально: сервисы за ZeroTier шлюзом
+# FORCE_ZEROTIER_ROUTES=192.168.1.0/24:10.147.20.50
+# PORT_FORWARD=8002:192.168.1.10:80
+
+# Опционально: ограничение по IP
+# ALLOWED_SOURCES=your_office_ip/32
+```
+
+**nginx.conf** (пример):
+```nginx
+upstream backend {
+    server zerotier-sidecar:8080;  # Обращение по имени контейнера
+}
+
+server {
+    listen 80;
+    server_name example.com;
+
+    location / {
+        proxy_pass http://backend;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}
+```
+
+**Преимущества этой архитектуры**:
+- 🔒 **Максимальная безопасность**: только nginx доступен из интернета
+- 🔒 **Изоляция**: zerotier-sidecar не имеет прямого доступа из интернета
+- 🔒 **Сервисы защищены**: все сервисы за ZeroTier (на удалённых серверах/сетях)
+- 🔒 **Единая точка входа**: весь трафик через reverse proxy с SSL/WAF
+- 🔧 **Гибкость**: легко добавлять новые сервисы через ZeroTier
+- 📊 **Мониторинг**: централизованное логирование в nginx
+
+**Как работает**:
+1. Интернет клиент → nginx:80/443
+2. nginx проксирует → zerotier-sidecar:8080 (по Docker сети)
+3. zerotier-sidecar пробрасывает → 10.147.20.10:80 (через ZeroTier)
+4. Удалённый сервис обрабатывает запрос
+
+**Где могут находиться сервисы**:
+- 📍 **Удалённые с ZeroTier**: на другом физическом сервере с ZeroTier клиентом
+- 📍 **Удалённый sidecar (цепочка)**: другой zerotier-sidecar в Hybrid режиме (Backend+Gateway)
+- 📍 **За ZeroTier шлюзом**: в локальной сети (офис/дом) за роутером с ZeroTier + `FORCE_ZEROTIER_ROUTES`
+- 📍 **Локальные Docker**: в `services_network` на том же сервере (опционально)
+- 📍 **В облаке**: облачные сервисы с установленным ZeroTier клиентом
+
+**Преимущество локальных Docker сервисов в `services_network`**:
+- Они изолированы от интернета (не в `proxy_network`)
+- Доступны sidecar по имени контейнера (удобнее чем IP)
+- НЕ требуют ZeroTier клиента на каждом сервисе
+- Все сервисы на одном сервере, управляемые через один docker-compose.yml
+
+**⚡ Advanced: Цепочка sidecar'ов**
+
+Можно выстраивать цепочки из нескольких sidecar'ов:
+
+```
+Internet → nginx → sidecar-1 → ZeroTier → sidecar-2 → local services + ZeroTier
+          (Server A)  (Gateway)            (Server B)  (Hybrid режим)
+```
+
+**Sidecar-1** (Server A - точка входа):
+- Режим: **Gateway**
+- Роль: Принимает трафик из интернета, отправляет в ZeroTier
+- `PORT_FORWARD=8080:10.147.20.100:8080` (к sidecar-2)
+
+**Sidecar-2** (Server B - распределитель):
+- Режим: **Hybrid** (Backend + Gateway)
+- Роль Backend: Принимает от sidecar-1 из ZeroTier
+- Роль Gateway: Пробрасывает дальше к другим ZeroTier сервисам
+- `PORT_FORWARD=8080:local-app:80,8081:10.147.20.50:80`
+
+**Применение**:
+- Многоуровневая инфраструктура с несколькими серверами
+- Распределение нагрузки между серверами
+- Иерархическая сетевая топология (main server → branch servers)
+
 ### Минимальные привилегии
 
 Используйте capabilities вместо полного privileged режима (если возможно):
