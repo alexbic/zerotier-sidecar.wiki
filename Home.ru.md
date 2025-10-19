@@ -49,9 +49,7 @@ ZeroTier Sidecar — это Docker контейнер, который соеди
 - **[Справочник конфигурации](Configuration.ru)** - Все параметры настройки
 
 ### 📖 Режимы работы
-- **[Backend режим](Backend-Mode.ru)** - ZeroTier → Docker (v1.x)
-- **[Gateway режим](Gateway-Mode.ru)** - Интернет → ZeroTier (v2.x)
-- **[Hybrid режим](Hybrid-Mode.ru)** - Оба направления (v2.x)
+- **[Режимы работы](Modes.ru)** - Backend, Gateway и Hybrid режимы
 
 ### 🔧 Помощь и устранение проблем
 - **[Troubleshooting](Troubleshooting.ru)** - Решение частых проблем
@@ -133,13 +131,13 @@ services:
 
 ### 1. Новички
 1. Прочитайте [Быстрый старт](Quick-Start-Guide.ru)
-2. Выберите режим: [Backend](Backend-Mode.ru) или [Gateway](Gateway-Mode.ru)
+2. Выберите режим: [Backend, Gateway или Hybrid](Modes.ru)
 3. Следуйте пошаговым инструкциям
 4. Проверьте [Troubleshooting](Troubleshooting.ru) при проблемах
 
 ### 2. Опытные пользователи
 1. Изучите [Справочник конфигурации](Configuration.ru)
-2. Попробуйте [Hybrid режим](Hybrid-Mode.ru)
+2. Попробуйте [Hybrid режим](Modes.ru#-hybrid-режим)
 3. Настройте безопасность и мониторинг
 4. Оптимизируйте под свои нужды
 

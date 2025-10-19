@@ -534,8 +534,7 @@ Internet → nginx → sidecar-1 → ZeroTier → sidecar-2 → local services +
 ## 📚 Related Documentation
 
 - **[Quick Start Guide](Quick-Start-Guide)** - Get started quickly
-- **[Backend Mode Examples](Backend-Mode)** - Usage examples
-- **[Gateway Mode Examples](Gateway-Mode)** - Gateway mode usage
+- **[Operation Modes](Modes)** - Backend, Gateway, and Hybrid mode examples
 - **[Troubleshooting](Troubleshooting)** - Common issues
 
 ---

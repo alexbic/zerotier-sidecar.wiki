@@ -195,7 +195,7 @@ PORT_FORWARD=80:10.147.20.5:80,443:10.147.20.5:443
 
 **Behind reverse proxy (nginx/traefik)?** Use `expose:` instead of `ports:`
 
-See [Gateway Mode](Gateway-Mode) guide for details.
+See [Gateway Mode](Modes#-gateway-mode) guide for details.
 
 ## ⚠️ Troubleshooting
 
@@ -239,7 +239,7 @@ PORT_FORWARD=8081:web:80  # Changed from 8080 to 8081
 ## 📚 Learn More
 
 - **[Configuration Reference](Configuration)** - All environment variables
-- **[Backend Mode Examples](Backend-Mode)** - Detailed usage scenarios
+- **[Operation Modes](Modes)** - Detailed usage scenarios for all modes
 - **[Troubleshooting](Troubleshooting)** - Complete troubleshooting guide
 - **[FAQ](FAQ)** - Frequently asked questions
 

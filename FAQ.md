@@ -29,7 +29,7 @@ ZeroTier Sidecar is a Docker container that bridges ZeroTier networks with Docke
 
 ### Can I use both modes simultaneously?
 
-Yes! Use **Hybrid Mode** with v2.x (`:gateway` tag). See [Hybrid Mode](Hybrid-Mode) documentation.
+Yes! Use **Hybrid Mode** with v2.x (`:gateway` tag). See [Hybrid Mode](Modes#-hybrid-mode) documentation.
 
 ## 🔧 Setup & Configuration
 
@@ -459,9 +459,7 @@ curl ifconfig.me
 
 - **[Quick Start Guide](Quick-Start-Guide)** - 5-minute setup
 - **[Configuration Reference](Configuration)** - All options
-- **[Backend Mode](Backend-Mode)** - Usage examples
-- **[Gateway Mode](Gateway-Mode)** - Public exposure
-- **[Hybrid Mode](Hybrid-Mode)** - Combined modes
+- **[Operation Modes](Modes)** - Backend, Gateway, and Hybrid modes
 - **[Troubleshooting](Troubleshooting)** - Problem solving
 
 ### Where do I get help?

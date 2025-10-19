@@ -939,9 +939,7 @@ services:
 ## 📚 См. также
 
 - **[Quick Start Guide](Quick-Start-Guide.ru)** - Быстрая настройка
-- **[Backend Mode](Backend-Mode.ru)** - Примеры Backend режима
-- **[Gateway Mode](Gateway-Mode.ru)** - Примеры Gateway режима
-- **[Hybrid Mode](Hybrid-Mode.ru)** - Примеры Hybrid режима
+- **[Режимы работы](Modes.ru)** - Примеры Backend, Gateway и Hybrid режимов
 - **[Troubleshooting](Troubleshooting.ru)** - Решение проблем
 
 ---

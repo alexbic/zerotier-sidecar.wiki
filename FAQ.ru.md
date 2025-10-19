@@ -28,7 +28,7 @@ ZeroTier Sidecar — это Docker контейнер, который служи
 
 ### Можно ли использовать оба режима одновременно?
 
-Да! Используйте **Hybrid режим** с v2.x (тег `:gateway`). См. документацию [Hybrid режима](Hybrid-Mode.ru).
+Да! Используйте **Hybrid режим** с v2.x (тег `:gateway`). См. документацию [Hybrid режима](Modes.ru#-hybrid-режим).
 
 ## 🔧 Настройка и конфигурация
 
@@ -409,9 +409,7 @@ ports:
 
 - **[Быстрый старт](Quick-Start-Guide.ru)** - 5-минутная настройка
 - **[Справочник конфигурации](Configuration.ru)** - Все опции
-- **[Backend режим](Backend-Mode.ru)** - Примеры использования
-- **[Gateway режим](Gateway-Mode.ru)** - Публичная публикация
-- **[Hybrid режим](Hybrid-Mode.ru)** - Комбинированные режимы
+- **[Режимы работы](Modes.ru)** - Backend, Gateway и Hybrid режимы
 - **[Troubleshooting](Troubleshooting.ru)** - Решение проблем
 
 ### Где получить помощь?

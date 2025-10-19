@@ -35,9 +35,7 @@ ZeroTier Sidecar is a Docker sidecar container that creates a secure bridge betw
 - **[Configuration](Configuration)** - Complete configuration reference
 
 ### Usage
-- **[Backend Mode Examples](Backend-Mode)** - Access containers via ZeroTier
-- **[Gateway Mode Examples](Gateway-Mode)** - Expose services to internet
-- **[Hybrid Mode Examples](Hybrid-Mode)** - Combined mode usage
+- **[Operation Modes](Modes)** - Backend, Gateway, and Hybrid mode examples
 
 ### Reference
 - **[Environment Variables](Environment-Variables)** - All configuration options
@@ -68,7 +66,7 @@ docker pull alexbic/zerotier-sidecar:gateway
 
 1. 📖 Read the [Quick Start Guide](Quick-Start-Guide)
 2. 🔧 Review [Configuration](Configuration) options
-3. 💡 Check [Usage Examples](Backend-Mode)
+3. 💡 Check [Operation Modes](Modes)
 4. ❓ Visit [FAQ](FAQ) for common questions
 
 ## 🤝 Community & Support
