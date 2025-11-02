@@ -247,7 +247,7 @@ curl http://YOUR_PUBLIC_IP:80
 ```bash
 docker inspect zerotier-sidecar | grep Image
 
-# Должно показать: alexbic/zerotier-sidecar:gateway
+# Должно показать: alexbic/zerotier-sidecar:latest
 # НЕ: alexbic/zerotier-sidecar:latest
 ```
 
@@ -256,7 +256,7 @@ docker inspect zerotier-sidecar | grep Image
 # docker-compose.yml
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway  # v2.x!
+    image: alexbic/zerotier-sidecar:latest  # v2.x!
 ```
 
 ```bash

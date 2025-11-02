@@ -41,7 +41,7 @@ Hybrid:   Интернет/ZeroTier → Sidecar → ZeroTier/Docker
 ```yaml
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:latest  # или :gateway для v2.x
+    image: alexbic/zerotier-sidecar:latest  # или :latest для v2.x
     container_name: zerotier-sidecar
     restart: unless-stopped
     privileged: true
@@ -115,7 +115,7 @@ PORT_FORWARD=80:nginx:80,3000:app:3000,6379:redis:6379,5432:db:5432
 **Ключевые особенности**:
 - ✅ Делает ZeroTier сервисы публично доступными
 - ✅ Поддержка IP фильтрации (`ALLOWED_SOURCES`)
-- ✅ Доступно только в v2.x (тег `:gateway`)
+- ✅ Доступно только в v2.x (тег `:latest`)
 
 ### Конфигурация
 
@@ -125,7 +125,7 @@ PORT_FORWARD=80:nginx:80,3000:app:3000,6379:redis:6379,5432:db:5432
 ```yaml
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway  # требуется v2.x
+    image: alexbic/zerotier-sidecar:latest  # требуется v2.x
     container_name: zerotier-sidecar
     restart: unless-stopped
     privileged: true
@@ -224,7 +224,7 @@ PORT_FORWARD=8080:192.168.1.10:80,8081:192.168.1.20:80
 **Ключевые особенности**:
 - ✅ Одновременно удалённый доступ и публичная публикация
 - ✅ Смешивание Docker и ZeroTier назначений
-- ✅ Доступно только в v2.x (тег `:gateway`)
+- ✅ Доступно только в v2.x (тег `:latest`)
 
 > **⚠️ ВАЖНО - Текущая конфигурация**:
 >
@@ -240,7 +240,7 @@ PORT_FORWARD=8080:192.168.1.10:80,8081:192.168.1.20:80
 ```yaml
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway  # требуется v2.x
+    image: alexbic/zerotier-sidecar:latest  # требуется v2.x
     container_name: zerotier-sidecar
     restart: unless-stopped
     privileged: true

@@ -27,10 +27,10 @@ ZeroTier Sidecar имеет две версии:
 
 | Версия | Docker тег | Режимы | Рекомендуется для |
 |--------|-----------|--------|-------------------|
-| **v1.x** | `:latest` | Backend только | Простой удалённый доступ |
-| **v2.x** | `:gateway` | Backend + Gateway + Hybrid | Новые проекты, максимальная гибкость |
+| **v1.x** (Legacy) | `:core`, `:v1.1.1` | Backend только | Обратная совместимость |
+| **v2.x** (Текущая) | `:latest` | Backend + Gateway + Hybrid | Все новые проекты |
 
-**Рекомендация**: Используйте `:gateway` для максимальной гибкости, даже если сейчас нужен только Backend режим.
+**Рекомендация**: Используйте `:latest` (v2.x) для всех новых проектов. Включает все возможности с обратной совместимостью.
 
 ## ⚡ Установка (Backend режим)
 
@@ -67,7 +67,7 @@ version: "3.8"
 
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway  # v2.x для гибкости
+    image: alexbic/zerotier-sidecar:latest  # v2.x для гибкости
     container_name: zerotier-sidecar
     restart: unless-stopped
     privileged: true
@@ -164,7 +164,7 @@ PORT_FORWARD=80:10.147.20.10:80,443:10.147.20.10:443
 ```yaml
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway  # Обязательно v2.x!
+    image: alexbic/zerotier-sidecar:latest  # Обязательно v2.x!
     ports:
       - "80:80"     # Открываем порты в интернет
       - "443:443"

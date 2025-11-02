@@ -27,7 +27,7 @@ docker pull alexbic/zerotier-sidecar:latest
 **Use when:** You need Gateway/Hybrid modes or want all features
 
 ```bash
-docker pull alexbic/zerotier-sidecar:gateway
+docker pull alexbic/zerotier-sidecar:latest
 ```
 
 ## 🚀 5-Minute Setup
@@ -60,7 +60,7 @@ services:
   zerotier-sidecar:
     image: alexbic/zerotier-sidecar:latest
     # Or use gateway version:
-    # image: alexbic/zerotier-sidecar:gateway
+    # image: alexbic/zerotier-sidecar:latest
     container_name: zerotier-sidecar
     restart: unless-stopped
     privileged: true
@@ -177,7 +177,7 @@ PORT_FORWARD=8080:172.18.0.5:80,3306:172.18.0.6:3306
 # docker-compose.yml
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway  # v2.x required
+    image: alexbic/zerotier-sidecar:latest  # v2.x required
     ports:
       - "80:80"    # ⚠️ REQUIRED for Gateway mode
       - "443:443"  # ⚠️ REQUIRED for Gateway mode

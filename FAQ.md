@@ -13,10 +13,10 @@ ZeroTier Sidecar is a Docker container that bridges ZeroTier networks with Docke
 
 ### Which version should I use?
 
-- **v1.x (`:latest`)**: Backend mode only - Access Docker containers from ZeroTier network
-- **v2.x (`:gateway`)**: All modes - Backend, Gateway, and Hybrid
+- **v2.x (`:latest`)**: Current version - All modes (Backend, Gateway, and Hybrid)
+- **v1.x (`:core`, `:v1.1.1`)**: Legacy version - Backend mode only
 
-**Recommendation**: Use `:gateway` for maximum flexibility, even if you only need Backend mode initially.
+**Recommendation**: Use `:latest` (v2.x) for all new projects. It includes all features with backward compatibility.
 
 ### What's the difference between Backend and Gateway mode?
 
@@ -29,7 +29,7 @@ ZeroTier Sidecar is a Docker container that bridges ZeroTier networks with Docke
 
 ### Can I use both modes simultaneously?
 
-Yes! Use **Hybrid Mode** with v2.x (`:gateway` tag). See [Hybrid Mode](Modes#-hybrid-mode) documentation.
+Yes! Use **Hybrid Mode** with `:latest` (v2.x). See [Hybrid Mode](Modes#-hybrid-mode) documentation.
 
 ## 🔧 Setup & Configuration
 
@@ -397,9 +397,9 @@ docker exec zerotier-sidecar zerotier-cli join NETWORK_ID
 
 ### Gateway mode not working
 
-**1. Verify v2.x image**:
+**1. Verify you're using latest image**:
 ```yaml
-image: alexbic/zerotier-sidecar:gateway  # Not :latest
+image: alexbic/zerotier-sidecar:latest  # v2.x with Gateway support
 ```
 
 **2. Enable gateway mode**:
@@ -444,14 +444,15 @@ curl ifconfig.me
 
 ### v1.x vs v2.x?
 
-| Feature | v1.x (`:latest`) | v2.x (`:gateway`) |
-|---------|------------------|-------------------|
+| Feature | v1.x (`:core`, `:v1.1.1`) | v2.x (`:latest`) |
+|---------|---------------------------|------------------|
 | **Backend mode** | ✅ Yes | ✅ Yes |
 | **Gateway mode** | ❌ No | ✅ Yes |
 | **Hybrid mode** | ❌ No | ✅ Yes |
 | **Image size** | Smaller | Slightly larger |
 | **Dependencies** | Minimal | Includes socat |
-| **Recommended** | Legacy/simple use | New deployments |
+| **Status** | Legacy | Current |
+| **Recommended** | Backward compatibility | All new deployments |
 
 ## 📚 Resources
 

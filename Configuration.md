@@ -280,7 +280,7 @@ version: "3.8"
 
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway
+    image: alexbic/zerotier-sidecar:latest
     container_name: zerotier-sidecar
     restart: unless-stopped
     privileged: true
@@ -400,7 +400,7 @@ services:
 
   # ZeroTier Sidecar - NO public ports
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway
+    image: alexbic/zerotier-sidecar:latest
     container_name: zerotier-sidecar
     restart: unless-stopped
     privileged: true

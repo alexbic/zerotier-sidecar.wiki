@@ -321,7 +321,7 @@ version: "3.8"
 
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway  # v2.x ОБЯЗАТЕЛЬНО
+    image: alexbic/zerotier-sidecar:latest  # v2.x ОБЯЗАТЕЛЬНО
     container_name: zerotier-sidecar
     restart: unless-stopped
     privileged: true
@@ -360,7 +360,7 @@ version: "3.8"
 
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway
+    image: alexbic/zerotier-sidecar:latest
     container_name: zerotier-sidecar
     restart: unless-stopped
     privileged: true
@@ -479,7 +479,7 @@ services:
 
   # ZeroTier Sidecar - БЕЗ публичных портов
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway
+    image: alexbic/zerotier-sidecar:latest
     container_name: zerotier-sidecar
     restart: unless-stopped
     privileged: true
@@ -711,7 +711,7 @@ ZT_NETWORK=1234567890abcdef
 ```yaml
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway
+    image: alexbic/zerotier-sidecar:latest
     privileged: true
     devices:
       - /dev/net/tun:/dev/net/tun
@@ -759,7 +759,7 @@ PORT_FORWARD=80:nginx:80,3000:api:3000,5432:postgres:5432
 ```yaml
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway
+    image: alexbic/zerotier-sidecar:latest
     privileged: true
     devices:
       - /dev/net/tun:/dev/net/tun
@@ -790,7 +790,7 @@ ALLOWED_SOURCES=203.0.113.0/24
 ```yaml
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway
+    image: alexbic/zerotier-sidecar:latest
     privileged: true
     devices:
       - /dev/net/tun:/dev/net/tun
@@ -819,7 +819,7 @@ PORT_FORWARD=80:web:80,8080:10.147.20.5:80,9000:172.28.30.10:8080
 ```yaml
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway
+    image: alexbic/zerotier-sidecar:latest
     container_name: zerotier-sidecar
     restart: unless-stopped
     privileged: true

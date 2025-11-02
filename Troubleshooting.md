@@ -255,10 +255,10 @@ volumes:
 **Solution 1: Verify v2.x Image**
 ```bash
 # Use gateway tag
-docker pull alexbic/zerotier-sidecar:gateway
+docker pull alexbic/zerotier-sidecar:latest
 
 # Verify in docker-compose.yml
-image: alexbic/zerotier-sidecar:gateway  # Not :latest
+image: alexbic/zerotier-sidecar:latest  # Not :latest
 ```
 
 **Solution 2: Check Configuration**
