@@ -10,17 +10,17 @@ ZeroTier Sidecar — это Docker контейнер, который соеди
 
 ### 📋 Режимы работы
 
-- **🔙 Backend режим** (v1.x): Доступ к Docker контейнерам из ZeroTier сети
+- **🔙 Backend режим**: Доступ к Docker контейнерам из ZeroTier сети
   - Удалённый доступ к домашней лаборатории
   - Безопасный SSH туннель
   - Доступ к базам данных и API
 
-- **🌉 Gateway режим** (v2.x): Публикация ZeroTier сервисов в интернет
+- **🌉 Gateway режим**: Публикация ZeroTier сервисов в интернет
   - Публичный API gateway
   - Временный доступ для демонстраций
   - Балансировка нагрузки
 
-- **🔄 Hybrid режим** (v2.x): Оба режима одновременно
+- **🔄 Hybrid режим**: Оба режима одновременно
   - Приватные dev инструменты + публичный staging
   - Внутренние сервисы + публичный сайт
   - Максимальная гибкость
@@ -61,21 +61,25 @@ Docker образы доступны на **Docker Hub** и **GitHub Container R
 
 **Docker Hub**: [`alexbic/zerotier-sidecar`](https://hub.docker.com/r/alexbic/zerotier-sidecar)
 ```bash
-# v1.x - Backend режим
+# Текущая версия v2.x - Все режимы (рекомендуется)
 docker pull alexbic/zerotier-sidecar:latest
 
-# v2.x - Все режимы
-docker pull alexbic/zerotier-sidecar:gateway
+# Старая версия v1.x - Только Backend режим
+docker pull alexbic/zerotier-sidecar:core
+docker pull alexbic/zerotier-sidecar:v1.1.1
 ```
 
 **GitHub Container Registry**: [`ghcr.io/alexbic/zerotier-sidecar`](https://github.com/alexbic/zerotier-sidecar/pkgs/container/zerotier-sidecar)
 ```bash
-# v1.x - Backend режим
+# Текущая версия v2.x - Все режимы (рекомендуется)
 docker pull ghcr.io/alexbic/zerotier-sidecar:latest
 
-# v2.x - Все режимы
-docker pull ghcr.io/alexbic/zerotier-sidecar:gateway
+# Старая версия v1.x - Только Backend режим
+docker pull ghcr.io/alexbic/zerotier-sidecar:core
+docker pull ghcr.io/alexbic/zerotier-sidecar:v1.1.1
 ```
+
+**Примечание**: Ветки `main` и `gateway` были объединены. Теперь `:latest` предоставляет все возможности (v2.x) с обратной совместимостью. Старая версия v1.x Core доступна через теги `:core` и `:v1.1.1`.
 
 ## ⚡ Быстрая установка
 
@@ -107,7 +111,7 @@ services:
 ```yaml
 services:
   zerotier-sidecar:
-    image: alexbic/zerotier-sidecar:gateway  # v2.x!
+    image: alexbic/zerotier-sidecar:latest  # v2.x включает Gateway режим
     container_name: zerotier-sidecar
     restart: unless-stopped
     privileged: true
@@ -182,12 +186,13 @@ PORT_FORWARD=3000:frontend-dev:3000,8000:api-dev:8000,80:10.147.20.50:80,443:10.
 
 ## 🆚 Сравнение версий
 
-| Функция | v1.x (`:latest`) | v2.x (`:gateway`) |
-|---------|------------------|-------------------|
+| Функция | v1.x (`:core`, `:v1.1.1`) | v2.x (`:latest`) |
+|---------|---------------------------|------------------|
 | Backend режим | ✅ | ✅ |
 | Gateway режим | ❌ | ✅ |
 | Hybrid режим | ❌ | ✅ |
-| Рекомендуется | Простые случаи | Новые проекты |
+| Статус | Legacy (поддержка) | Текущая версия |
+| Рекомендуется | Для обратной совместимости | Для всех новых проектов |
 
 ## 🤝 Поддержка
 

@@ -12,9 +12,9 @@ ZeroTier Sidecar is a Docker sidecar container that creates a secure bridge betw
 ## ✨ Key Features
 
 ### 🔄 Three Operation Modes
-- **Backend Mode** (v1.x) - Access Docker containers from ZeroTier network
-- **Gateway Mode** (v2.x) - Expose ZeroTier services to the internet
-- **Hybrid Mode** (v2.x) - Both directions simultaneously
+- **Backend Mode** - Access Docker containers from ZeroTier network
+- **Gateway Mode** - Expose ZeroTier services to the internet
+- **Hybrid Mode** - Both directions simultaneously
 
 ### 🏷️ Smart Features
 - **Container Name Resolution** - Use container names instead of IP addresses
@@ -50,15 +50,20 @@ ZeroTier Sidecar is a Docker sidecar container that creates a secure bridge betw
 
 ## 📦 Quick Install
 
-### Core Mode (v1.x - Backend Only)
+### Current Version (v2.x - All Features)
 ```bash
+# Pull the latest version (Gateway support with backward compatibility)
 docker pull alexbic/zerotier-sidecar:latest
 ```
 
-### Gateway Mode (v2.x - All Features)
+### Legacy Version (v1.x - Backend Only)
 ```bash
-docker pull alexbic/zerotier-sidecar:gateway
+# For users who prefer the legacy backend-only version
+docker pull alexbic/zerotier-sidecar:core
+docker pull alexbic/zerotier-sidecar:v1.1.1
 ```
+
+**Note**: Since the `main` and `gateway` branches have been unified, `:latest` now provides all features (v2.x). The legacy v1.x Core version is available via `:core` and `:v1.1.1` tags for backward compatibility.
 
 ## 🎓 Learning Path
 
